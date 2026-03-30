@@ -1,0 +1,1091 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  overflow-x: hidden;
+  background: #F7F0F5;
+}
+
+/* ========== RIDEAUX VINTAGE ROUGE BORDEAUX ========== */
+.curtain-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  overflow: hidden;
+  cursor: grab;
+  background: #2A2418;
+}
+
+.curtain-container:active {
+  cursor: grabbing;
+}
+
+.curtain-velvet-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #3A2C1E, #1F1810);
+}
+
+.curtain-rod {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 1005;
+}
+
+.rod-main {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  right: 40px;
+  height: 14px;
+  background: linear-gradient(90deg, #B88B4A, #E8B55A, #B88B4A);
+  border-radius: 7px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.rod-left-finial, .rod-right-finial {
+  position: absolute;
+  top: 18px;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #E8B55A, #B88B4A);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.rod-left-finial { left: 12px; }
+.rod-right-finial { right: 12px; }
+
+.rod-rings {
+  position: absolute;
+  top: 28px;
+  left: 55px;
+  right: 55px;
+  height: 22px;
+  pointer-events: none;
+}
+
+.rod-ring {
+  position: absolute;
+  width: 10px;
+  height: 24px;
+  background: linear-gradient(135deg, #E8B55A, #B88B4A);
+  border-radius: 5px;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.curtain-left-realistic, .curtain-right-realistic {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transition: transform 0.3s ease-out;
+  overflow: hidden;
+  z-index: 1002;
+}
+
+.curtain-left-realistic { left: 0; transform-origin: left; }
+.curtain-right-realistic { right: 0; transform-origin: right; }
+
+.curtain-fabric {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(110deg, #6B2E2E 0%, #4A1E1E 30%, #5A2A2A 70%, #7B3E3E 100%);
+  box-shadow: inset -2px 0 20px rgba(0,0,0,0.4);
+}
+
+.curtain-velvet-pattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 45px,
+    rgba(0,0,0,0.1) 45px,
+    rgba(0,0,0,0.15) 50px
+  );
+}
+
+.curtain-embroidery {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 40%, rgba(212,175,55,0.05) 0%, transparent 50%),
+              radial-gradient(circle at 70% 60%, rgba(212,175,55,0.05) 0%, transparent 50%);
+}
+
+.curtain-folds {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.fold {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.25), transparent);
+}
+
+.curtain-tassel-left, .curtain-tassel-right {
+  position: absolute;
+  bottom: 30px;
+  width: 55px;
+  height: 90px;
+  z-index: 1003;
+}
+
+.curtain-tassel-left { left: 50%; transform: translateX(-50%); }
+.curtain-tassel-right { right: 50%; transform: translateX(50%); }
+
+.tassel-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 28px;
+  background: #E8B55A;
+  transform: translateX(-50%);
+}
+
+.tassel-head {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle, #E8B55A, #B88B4A);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.tassel-threads {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: 35px;
+  height: 50px;
+  background: repeating-linear-gradient(
+    90deg,
+    #E8B55A,
+    #E8B55A 4px,
+    #B88B4A 4px,
+    #B88B4A 8px
+  );
+  border-radius: 0 0 18px 18px;
+  transform: translateX(-50%);
+}
+
+.tassel-beads {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  background: radial-gradient(circle, #E8B55A, #B88B4A);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.drag-instruction {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  z-index: 1004;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(0,0,0,0.6);
+  padding: 14px 28px;
+  border-radius: 60px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232,181,90,0.3);
+}
+
+.drag-icon {
+  font-size: 24px;
+  animation: slide 1.5s ease-in-out infinite;
+  color: #E8B55A;
+}
+
+.drag-instruction p {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 300;
+}
+
+@keyframes slide {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50% { transform: translateX(10px); opacity: 1; }
+}
+
+.drag-progress {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  z-index: 1004;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #E8B55A;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 10px rgba(232,181,90,0.5);
+}
+
+/* ========== HERO LILAS VINTAGE ========== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(135deg, #FAF5FC 0%, #F3EBF5 100%);
+  overflow: hidden;
+}
+
+.hero-bg-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-emoji {
+  position: absolute;
+  animation: floatEmoji linear infinite;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+@keyframes floatEmoji {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.25;
+  }
+  90% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.hero-card {
+  background: rgba(255, 252, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-radius: 48px;
+  padding: 48px 56px;
+  box-shadow: 0 30px 50px -20px rgba(128, 90, 128, 0.15);
+  border: 1px solid rgba(180, 140, 180, 0.4);
+  max-width: 700px;
+  width: 90%;
+  z-index: 2;
+  animation: fadeInUp 0.8s ease-out;
+  position: relative;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border: 1px dashed rgba(180, 140, 180, 0.35);
+  border-radius: 40px;
+  pointer-events: none;
+}
+
+.bismillah {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 1.3rem;
+  color: #B48C9C;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.hero-decoration-top, .hero-decoration-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero-decoration-bottom {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.deco-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C8A8C0, #D8B8D0, #C8A8C0, transparent);
+}
+
+.deco-diamond {
+  color: #C8A8C0;
+  font-size: 14px;
+}
+
+.deco-heart {
+  color: #B48C9C;
+  font-size: 14px;
+}
+
+.hero-subtitle {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #B48C9C;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+
+.hero-names-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.name-card {
+  text-align: center;
+  padding: 20px 28px;
+  background: #FFFDFF;
+  border-radius: 48px;
+  min-width: 180px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(180, 140, 180, 0.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+.name-card:hover {
+  transform: translateY(-5px);
+  border-color: #C8A8C0;
+  box-shadow: 0 12px 28px rgba(180, 140, 180, 0.12);
+}
+
+.name-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #B48C9C;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.hero-bride, .hero-groom {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  color: #9A7B8A;
+  font-weight: normal;
+  margin: 0;
+}
+
+.name-ampersand {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #D8B8D0;
+  font-weight: 300;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.hero-message {
+  margin: 1rem 0;
+}
+
+.hero-message p {
+  font-size: 0.85rem;
+  color: #B8A8B8;
+  letter-spacing: 1.5px;
+  font-weight: 400;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 30px;
+  text-align: center;
+  animation: bounce 2s infinite;
+  z-index: 2;
+}
+
+.hero-scroll span {
+  display: block;
+  font-size: 0.7rem;
+  color: #B48C9C;
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+
+.scroll-arrow {
+  font-size: 1.2rem;
+  color: #C8A8C0;
+}
+
+/* ========== STORY LILAS VINTAGE ========== */
+.story {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #FAF5FC 0%, #F3EBF5 100%);
+  position: relative;
+}
+
+.story-card {
+  background: rgba(255, 252, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 48px;
+  padding: 3rem;
+  text-align: center;
+  max-width: 650px;
+  border: 1px solid rgba(180, 140, 180, 0.4);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+  position: relative;
+}
+
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px dashed rgba(180, 140, 180, 0.3);
+  border-radius: 40px;
+  pointer-events: none;
+}
+
+.story-card:hover {
+  border-color: #C8A8C0;
+  box-shadow: 0 20px 40px rgba(180, 140, 180, 0.1);
+}
+
+.story-icon-top, .story-icon-bottom {
+  font-size: 1.8rem;
+  opacity: 0.5;
+}
+
+.story-icon-top { margin-bottom: 1rem; }
+.story-icon-bottom { margin-top: 1.5rem; }
+
+.story-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  color: #B48C9C;
+  margin-bottom: 1.5rem;
+  font-weight: normal;
+}
+
+.story-card p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #8A7A8A;
+  margin: 1rem 0;
+  font-weight: 400;
+}
+
+/* ========== SCRATCH LILAS VINTAGE ========== */
+.scratch {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #FAF5FC 0%, #F3EBF5 100%);
+}
+
+.scratch h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #B48C9C;
+  margin-bottom: 0.5rem;
+  font-weight: normal;
+}
+
+.scratch-instruction {
+  color: #C8A8C0;
+  margin-bottom: 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scratch-container {
+  position: relative;
+  display: inline-block;
+}
+
+.scratch-date-hidden {
+  background: rgba(255, 252, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 2rem;
+  border-radius: 40px;
+  text-align: center;
+  min-width: 400px;
+  border: 1px solid rgba(180, 140, 180, 0.4);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.03);
+}
+
+.date-parts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Playfair Display', serif;
+}
+
+.date-part {
+  font-size: 1.3rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.date-part.revealed {
+  color: #9A7B8A;
+  background: rgba(200, 168, 192, 0.15);
+}
+
+.date-part.hidden {
+  color: #D8C8D8;
+  letter-spacing: 2px;
+}
+
+.date-separator {
+  font-size: 1.5rem;
+  color: #C8A8C0;
+}
+
+.scratch-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  border-radius: 40px;
+  touch-action: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.scratch-celebration {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #C8A8C0;
+  color: #FFFDFF;
+  padding: 0.6rem 1.5rem;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(180, 140, 180, 0.25);
+}
+
+/* ========== LOCATION REVEAL LILAS VINTAGE ========== */
+.location-reveal {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #FAF5FC 0%, #F3EBF5 100%);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.location-card {
+  background: rgba(255, 252, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 48px;
+  padding: 3rem;
+  text-align: center;
+  max-width: 550px;
+  border: 1px solid rgba(180, 140, 180, 0.4);
+  position: relative;
+}
+
+.location-card::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px dashed rgba(180, 140, 180, 0.3);
+  border-radius: 40px;
+  pointer-events: none;
+}
+
+.location-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #B48C9C;
+  margin-bottom: 1rem;
+  font-weight: normal;
+}
+
+.venue-name {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #D8B8D0;
+  margin: 1rem 0;
+  letter-spacing: 1px;
+}
+
+.location-card p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #8A7A8A;
+  margin: 1rem 0;
+}
+
+.location-time {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(180, 140, 180, 0.25);
+  color: #B48C9C;
+}
+
+.time-item {
+  font-size: 0.9rem;
+  margin: 0.4rem 0;
+}
+
+.location-icon {
+  font-size: 2rem;
+  margin-top: 1.5rem;
+  opacity: 0.6;
+}
+
+/* ========== RSVP LILAS VINTAGE ========== */
+.rsvp {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #FAF5FC 0%, #F3EBF5 100%);
+}
+
+.rsvp-card {
+  background: rgba(255, 252, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 48px;
+  padding: 3rem;
+  text-align: center;
+  max-width: 550px;
+  border: 1px solid rgba(180, 140, 180, 0.4);
+  position: relative;
+}
+
+.rsvp-card::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px dashed rgba(180, 140, 180, 0.3);
+  border-radius: 40px;
+  pointer-events: none;
+}
+
+.rsvp-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  color: #B48C9C;
+  margin-bottom: 1rem;
+  font-weight: normal;
+}
+
+.rsvp-card p {
+  font-size: 1rem;
+  color: #8A7A8A;
+  margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #C8A8C0, #B48C9C);
+  color: #FFFDFF;
+  padding: 0.85rem 2rem;
+  border: none;
+  border-radius: 60px;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0.5rem 0;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 12px rgba(180, 140, 180, 0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #D8B8D0, #C8A8C0);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(180, 140, 180, 0.35);
+}
+
+.rsvp-message {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(200, 168, 192, 0.1);
+  border-radius: 40px;
+  animation: fadeInUp 0.3s ease-out;
+  border: 1px solid rgba(200, 168, 192, 0.3);
+}
+
+.message-icon {
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.rsvp-message p {
+  font-size: 0.9rem;
+  color: #B48C9C;
+  margin: 0.2rem 0;
+}
+
+.message-subtle {
+  font-size: 0.7rem;
+  color: #C8A8C0;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  background: #F3EBF5;
+  color: #C8A8C0;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  border-top: 1px solid rgba(180, 140, 180, 0.25);
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2000;
+}
+
+.confetti {
+  position: absolute;
+  top: -10px;
+  animation: confetti-fall linear forwards;
+  border-radius: 2px;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .hero-card {
+    padding: 32px 24px;
+  }
+  
+  .hero-card::before {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+  
+  .bismillah {
+    font-size: 1rem;
+  }
+  
+  .hero-names-container {
+    gap: 12px;
+  }
+  
+  .name-card {
+    padding: 12px 20px;
+    min-width: 130px;
+  }
+  
+  .hero-bride, .hero-groom {
+    font-size: 1.6rem;
+  }
+  
+  .name-ampersand {
+    font-size: 1.5rem;
+  }
+  
+  .story-card, .location-card, .rsvp-card {
+    padding: 2rem;
+    margin: 1rem;
+  }
+  
+  .story-card::before, .location-card::before, .rsvp-card::before {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+  
+  .story-card h2, .location-card h2, .rsvp-card h2, .scratch h2 {
+    font-size: 2rem;
+  }
+  
+  .scratch-date-hidden {
+    min-width: 320px;
+    padding: 1.5rem;
+  }
+  
+  .date-parts {
+    gap: 6px;
+  }
+  
+  .date-part {
+    font-size: 1rem;
+    padding: 4px 10px;
+  }
+  
+  .date-separator {
+    font-size: 1.2rem;
+  }
+  
+  .btn-primary {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.8rem;
+  }
+  
+  .story-card p {
+    font-size: 0.9rem;
+  }
+  
+  .venue-name {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-names-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .name-ampersand {
+    transform: rotate(90deg);
+  }
+  
+  .scratch-date-hidden {
+    min-width: 280px;
+  }
+  
+  .date-part {
+    font-size: 0.85rem;
+  }
+}
+/* ========== RIDEAUX SIMPLES ROUGE FONCÉ ========== */
+.curtain-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  overflow: hidden;
+  cursor: grab;
+  background: #1A120E;
+}
+
+.curtain-container:active {
+  cursor: grabbing;
+}
+
+.curtain-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #1A120E;
+}
+
+/* Tringle épurée */
+.curtain-rod {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 1005;
+}
+
+.rod-main {
+  position: absolute;
+  top: 25px;
+  left: 40px;
+  right: 40px;
+  height: 8px;
+  background: #C4A27A;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.rod-left-finial, .rod-right-finial {
+  position: absolute;
+  top: 18px;
+  width: 32px;
+  height: 32px;
+  background: #C4A27A;
+  border-radius: 50%;
+}
+
+.rod-left-finial { left: 20px; }
+.rod-right-finial { right: 20px; }
+
+/* Rideaux */
+.curtain-left, .curtain-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  z-index: 1002;
+}
+
+.curtain-left { left: 0; transform-origin: left; }
+.curtain-right { right: 0; transform-origin: right; }
+
+.curtain-fabric {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #6A1E1E;
+  box-shadow: inset -2px 0 15px rgba(0,0,0,0.3);
+}
+
+.curtain-fold-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 35px,
+    rgba(0,0,0,0.08) 35px,
+    rgba(0,0,0,0.12) 38px
+  );
+}
+
+/* Instructions */
+.drag-instruction {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  z-index: 1004;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(0,0,0,0.5);
+  padding: 12px 24px;
+  border-radius: 50px;
+  backdrop-filter: blur(8px);
+}
+
+.drag-icon {
+  font-size: 20px;
+  animation: slide 1.5s ease-in-out infinite;
+  color: #C4A27A;
+}
+
+.drag-instruction p {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@keyframes slide {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50% { transform: translateX(8px); opacity: 1; }
+}
+
+.drag-progress {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  z-index: 1004;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #C4A27A;
+  transition: width 0.05s ease;
+}
